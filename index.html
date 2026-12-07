@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnerSave</title>
+<meta name="claude:search" content="Bilingual (Arabic and English) company website for EnerSave, an AI-powered home and building energy monitoring system from Oman. It explains the problem, how the smart box works, features, editions and contact options, with an animated per-circuit demo. Deep green and lime brand look on cream. Also known as Energy Safe, smart electricity monitor, energy management landing page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{
+  /* Layout idea: calm cream page, deep-green bands, one lime accent; the hero demo is the single bold moment */
+  --deep:#14401F;--forest:#2C6B22;--lime:#A6CE39;--cream:#F3F5E1;--paper:#FAFBF2;--ink:#0B140C;--amber:#E9A23B;--mist:#DCE6C4;--muted:#4A5A43;
+  --f-ar:'IBM Plex Sans Arabic','Barlow',system-ui,sans-serif;--f-en:'Barlow','IBM Plex Sans Arabic',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-ar);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+html[lang="en"] body{font-family:var(--f-en);line-height:1.6}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance;line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:20px}
+.eyebrow{font-family:var(--f-en);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:var(--forest);direction:ltr;display:inline-block}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-lime{background:var(--lime);color:var(--deep)}
+.btn-deep{background:var(--deep);color:#fff}
+.btn-ghost{border-color:currentColor;background:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(250,251,242,.94);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--mist)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;direction:ltr}
+.logo img{width:40px;height:40px}
+.logo b{display:block;font-family:var(--f-en);font-weight:800;font-size:26px;line-height:.95;color:var(--deep)}
+.logo small{display:block;font-family:var(--f-en);font-weight:500;font-size:9px;letter-spacing:.42em;color:var(--deep);margin-top:4px}
+nav.main{display:flex;gap:26px;font-weight:500;font-size:16px}
+nav.main a{text-decoration:none;color:var(--deep);padding:6px 2px;border-bottom:2px solid transparent}
+nav.main a:hover{border-color:var(--lime)}
+.top .tools{display:flex;gap:10px;align-items:center}
+.lang{font-family:var(--f-en);font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;border:2px solid var(--deep);background:transparent;color:var(--deep);cursor:pointer}
+.top .btn{padding:10px 22px;font-size:16px}
+@media (max-width:900px){nav.main{display:none}}
+@media (max-width:480px){.top .btn{display:none}}
+</style>
+<style>
+/* hero */
+.hero{background:var(--deep);color:#fff;padding:72px 0 80px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hero .eyebrow{color:var(--lime)}
+.hero h1{font-size:clamp(40px,6vw,82px);font-weight:700;margin:16px 0 22px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.lead{font-size:clamp(18px,2vw,22px);color:rgba(255,255,255,.86);max-width:34em}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero .tag{margin-top:34px;display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.12);font-size:15px;font-weight:500}
+.demo{background:var(--cream);color:var(--ink);border-radius:28px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:18px}
+.demo-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.demo-top b{font-size:19px;color:var(--deep)}
+.live{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-en);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--forest)}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--forest);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.circ{display:flex;flex-direction:column;gap:13px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:16px;font-weight:600;color:var(--deep)}
+.bar{height:16px;border-radius:8px;background:var(--mist);overflow:hidden}
+.bar span{display:block;height:100%;width:30%;border-radius:8px;background:var(--deep);transition:width .9s ease,background .4s}
+.bar span.warn{background:var(--amber)}
+.val{font-family:var(--f-en);font-weight:700;font-size:15px;color:var(--muted);text-align:end}
+.alert{background:#fff;border:2px solid var(--mist);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;min-height:92px;transition:border-color .3s}
+.alert.on{border-color:var(--amber)}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--forest);margin-top:8px}
+.alert.on .dot{background:var(--amber)}
+.alert p{font-size:16px;line-height:1.55;color:var(--ink)}
+.alert p b{color:var(--deep)}
+.demo small{font-size:13px;color:var(--muted)}
+.pulse{display:block;width:100%;height:56px}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:40px}.hero{padding:48px 0 56px}}
+</style>
+<style>
+/* generic sections */
+section{padding:88px 0}
+.sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:48px;max-width:46em}
+.sec-head h2{font-size:clamp(32px,4.4vw,56px);font-weight:700;color:var(--deep)}
+.sec-head p{color:var(--muted);font-size:19px}
+.dark{background:var(--deep);color:#fff}
+.dark .sec-head h2{color:#fff}.dark .sec-head p{color:rgba(255,255,255,.82)}.dark .eyebrow{color:var(--lime)}
+.cream{background:var(--cream)}
+/* problem */
+.problems{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px}
+.prob{background:#fff;border:1.5px solid var(--mist);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.prob svg{width:46px;height:46px}
+.prob h3{font-size:22px;color:var(--deep)}
+.prob p{font-size:17px;color:var(--muted)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px;counter-reset:s}
+.step{background:rgba(255,255,255,.07);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.step .n{font-family:var(--f-en);font-weight:800;font-size:64px;line-height:.9;color:var(--lime)}
+.step h3{font-size:23px}
+.step p{font-size:17px;color:rgba(255,255,255,.84)}
+.trio{margin-top:36px;display:flex;gap:14px 30px;flex-wrap:wrap;font-size:clamp(20px,2.6vw,30px);font-weight:600}
+.trio span:last-child{color:var(--lime)}
+/* split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.split .ph{border-radius:28px;overflow:hidden;aspect-ratio:4/3}
+.split .ph img{width:100%;height:100%;object-fit:cover}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:14px}
+.ticks li{display:flex;gap:14px;align-items:center;font-size:21px;font-weight:600;color:var(--deep)}
+.ticks svg{flex:none;width:34px;height:34px;padding:6px;border-radius:50%;background:var(--lime)}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:32px}}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.feat{background:var(--paper);border-radius:24px;padding:28px;display:flex;gap:18px;align-items:flex-start}
+.feat .ic{flex:none;width:58px;height:58px;border-radius:50%;background:var(--deep);display:flex;align-items:center;justify-content:center}
+.feat .ic svg{width:32px;height:32px}
+.feat h3{font-size:21px;color:var(--deep);margin-bottom:6px}
+.feat p{font-size:17px;color:var(--muted);line-height:1.6}
+</style>
+<style>
+/* audience */
+.band{position:relative;border-radius:28px;overflow:hidden;color:#fff;background:var(--deep)}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.band .in{position:relative;padding:48px;display:flex;flex-direction:column;gap:26px;background:linear-gradient(90deg,rgba(20,64,31,.88),rgba(20,64,31,.55))}
+.who{display:flex;gap:12px;flex-wrap:wrap}
+.who span{padding:12px 24px;border-radius:999px;background:var(--lime);color:var(--deep);font-weight:700;font-size:19px}
+.band h2{font-size:clamp(30px,4vw,50px)}
+.band p{max-width:36em;font-size:19px;color:rgba(255,255,255,.9)}
+/* editions */
+.eds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:22px}
+.ed{background:#fff;border:2px solid var(--mist);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.ed.hi{background:var(--deep);color:#fff;border-color:var(--deep)}
+.ed .nm{font-family:var(--f-en);font-weight:800;font-size:34px;line-height:1}
+.ed .ch{font-family:var(--f-en);font-weight:800;font-size:56px;line-height:1;color:var(--forest)}
+.ed.hi .ch{color:var(--lime)}
+.ed .ch small{font-size:19px;font-weight:600;margin-inline-start:8px}
+.ed p{font-size:17px;color:var(--muted)}
+.ed.hi p{color:rgba(255,255,255,.85)}
+.ed .btn{margin-top:auto;align-self:flex-start}
+.note{margin-top:22px;font-size:16px;color:var(--muted)}
+/* mvp */
+.mvp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.shot{background:#fff;border-radius:24px;padding:14px}
+.shot img{border-radius:14px;width:100%;height:auto}
+.stack{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stack span{font-family:var(--f-en);font-weight:600;font-size:15px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.12)}
+@media (max-width:900px){.mvp{grid-template-columns:1fr;gap:32px}}
+/* compare */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;border:2px solid var(--mist);border-radius:24px;overflow:hidden;background:#fff}
+.cmp th,.cmp td{padding:18px 22px;text-align:start;font-size:18px;border-bottom:1.5px solid var(--mist)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{background:var(--cream);color:var(--deep);font-size:19px}
+.cmp thead th:last-child{background:var(--deep);color:var(--lime);font-family:var(--f-en)}
+.cmp td:last-child{font-weight:700;color:var(--deep);background:#F4F9E3}
+.cmp td:nth-child(2){color:var(--muted)}
+.scroll{overflow-x:auto}
+</style>
+<style>
+/* faq + contact + footer */
+.faq{display:flex;flex-direction:column;gap:12px;max-width:860px}
+.faq details{background:#fff;border:1.5px solid var(--mist);border-radius:20px;padding:6px 24px}
+.faq summary{cursor:pointer;font-weight:600;font-size:20px;color:var(--deep);padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--f-en);font-size:30px;line-height:1;color:var(--forest)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 20px;color:var(--muted);font-size:18px}
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.cards{display:flex;flex-direction:column;gap:14px;margin-top:30px}
+.cc{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.08);border-radius:20px;padding:16px 20px}
+.cc:hover{background:rgba(255,255,255,.14)}
+.cc .lnk{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;flex:1;min-width:0}
+.cc .ic{flex:none;width:50px;height:50px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center}
+.cc .ic svg{width:26px;height:26px}
+.cc small{display:block;font-size:14px;color:rgba(255,255,255,.75);line-height:1.3}
+.cc b{display:block;font-size:20px;font-weight:600;direction:ltr;text-align:start;word-break:break-all}
+.cc .cp{margin-inline-start:auto;font-family:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
+form.msg{background:var(--cream);color:var(--ink);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:16px}
+form.msg h3{font-size:26px;color:var(--deep)}
+form.msg label{font-weight:600;font-size:16px;color:var(--deep);display:flex;flex-direction:column;gap:6px}
+form.msg input,form.msg select,form.msg textarea{font-family:inherit;font-size:17px;padding:13px 16px;border-radius:14px;border:2px solid var(--mist);background:#fff;color:var(--ink);width:100%}
+form.msg textarea{min-height:120px;resize:vertical}
+form.msg .acts{display:flex;gap:12px;flex-wrap:wrap}
+form.msg small{color:var(--muted);font-size:14px}
+@media (max-width:900px){.contact{grid-template-columns:1fr;gap:36px}}
+footer{background:var(--ink);color:rgba(255,255,255,.85);padding:48px 0 36px}
+footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+footer .logo b,footer .logo small{color:#fff}
+footer p{font-size:15px;max-width:30em}
+footer .lk{display:flex;flex-direction:column;gap:8px;font-size:16px}
+footer .lk a{text-decoration:none}footer .lk a:hover{color:var(--lime)}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#top" aria-label="EnerSave"><img src="assets/icon-deep.png" alt=""><span><b>EnerSave</b><small>ENERGY SAFE</small></span></a>
+<nav class="main" aria-label="main">
+<a href="#how" data-en="How it works">كيف يعمل</a>
+<a href="#features" data-en="Features">المميزات</a>
+<a href="#editions" data-en="Editions">الباقات</a>
+<a href="#faq" data-en="FAQ">أسئلة شائعة</a>
+<a href="#contact" data-en="Contact">تواصل</a>
+</nav>
+<div class="tools">
+<button class="lang" id="langBtn" type="button" aria-label="English / العربية">EN</button>
+<a class="btn btn-deep" href="#contact" data-en="Contact us">تواصل معنا</a>
+</div>
+</div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-top:72px">
+<div class="wrap">
+<div>
+<span class="eyebrow">AI-POWERED ENERGY MANAGEMENT</span>
+<h1 data-en="We turn electricity data into <em>decisions</em>">نحوّل بيانات الكهرباء إلى <em>قرارات</em></h1>
+<p class="lead" data-en="EnerSave is a smart box installed beside your existing electrical panel. It watches every circuit, learns what is normal, and tells you in Arabic where energy is being wasted.">EnerSave صندوق ذكي يُركَّب بجانب لوح الكهرباء الموجود. يراقب كل دائرة على حدة، ويتعلّم ما هو المعتاد، ويخبرك بالعربية أين تُهدر الطاقة.</p>
+<div class="cta">
+<a class="btn btn-lime" href="https://wa.me/96896904500" data-en="Chat on WhatsApp">راسلنا على واتساب</a>
+<a class="btn btn-ghost" href="#how" data-en="See how it works">شاهد كيف يعمل</a>
+</div>
+<div class="tag"><span class="chip" data-en="No wall breaking">بلا تكسير</span><span class="chip" data-en="No breaker changes">بلا تغيير القواطع</span><span class="chip" data-en="Arabic interface">واجهة عربية</span></div>
+</div>
+
+<div class="demo" aria-label="demo">
+<div class="demo-top"><b data-en="Your circuits, right now">دوائر بيتك الآن</b><span class="live"><i></i>LIVE DEMO</span></div>
+<svg class="pulse" id="pulse" viewBox="0 0 600 60" preserveAspectRatio="none" fill="none" stroke="#14401F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="pulsePath" d="M0 40H600"/></svg>
+<div class="circ" id="circ">
+<div class="row"><span data-en="A/C">التكييف</span><div class="bar"><span id="b0" style="width:46%"></span></div><span class="val" id="v0">46%</span></div>
+<div class="row"><span data-en="Lighting">الإنارة</span><div class="bar"><span id="b1" style="width:22%"></span></div><span class="val" id="v1">22%</span></div>
+<div class="row"><span data-en="Kitchen">المطبخ</span><div class="bar"><span id="b2" style="width:38%"></span></div><span class="val" id="v2">38%</span></div>
+<div class="row"><span data-en="Water heater">سخّان المياه</span><div class="bar"><span id="b3" style="width:30%"></span></div><span class="val" id="v3">30%</span></div>
+<div class="row"><span data-en="Sockets">المقابس</span><div class="bar"><span id="b4" style="width:27%"></span></div><span class="val" id="v4">27%</span></div>
+</div>
+<div class="alert" id="alert"><span class="dot"></span><p id="alertTxt" data-en="All circuits look normal. EnerSave keeps learning your usage pattern.">كل الدوائر ضمن نمطها المعتاد. يواصل EnerSave تعلّم نمط استهلاكك.</p></div>
+<small data-en="Illustrative demo with sample values, not real data.">مثال توضيحي بقيم تجريبية، وليس بيانات فعلية.</small>
+</div>
+</div>
+</section>
+
+<section class="cream" id="problem">
+<div class="wrap">
+<div class="sec-head"><span class="eyebrow">THE PROBLEM</span><h2 data-en="A meter shows a number. It does not tell you what to do.">العدّاد يعرض رقماً، ولا يخبرك ماذا تفعل.</h2><p data-en="Electricity bills keep rising across the Gulf, and most people cannot tell which device or circuit is responsible.">فواتير الكهرباء ترتفع عاماً بعد عام في الخليج، ومعظم الناس لا يعرفون أي جهاز أو دائرة تتسبب في ذلك.</p></div>
+<div class="problems">
+<div class="prob"><svg viewBox="0 0 64 64" fill="none" stroke="#2C6B22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8v48h48"/><path d="M18 42l10-12 9 7 15-20"/></svg><h3 data-en="Rising bills">فواتير ترتفع</h3><p data-en="Higher consumption in homes and buildings, with no way to watch each circuit separately.">استهلاك أعلى في المنازل والمباني، دون قدرة على متابعة كل دائرة على حدة.</p></div>
+<div class="prob"><svg viewBox="0 0 64 64" fill="none" stroke="#2C6B22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="28" cy="28" r="16"/><path d="M40 40l16 16"/></svg><h3 data-en="Hidden waste">هدر لا يُرى</h3><p data-en="You see the total, not the source. Unnecessary loads keep running unnoticed.">ترى الإجمالي لا المصدر، وتظل أحمال غير ضرورية تعمل دون أن تلاحظ.</p></div>
+<div class="prob"><svg viewBox="0 0 64 64" fill="none" stroke="#2C6B22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8 58 54H6Z"/><path d="M32 26v14M32 47v1"/></svg><h3 data-en="Late fault detection">أعطال تُكتشف متأخرة</h3><p data-en="Problems are noticed only after they become failures and extra operating costs.">لا تُلاحظ المشكلة إلا بعد أن تتحول إلى عطل وتكاليف تشغيل إضافية.</p></div>
+<div class="prob"><svg viewBox="0 0 64 64" fill="none" stroke="#2C6B22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14h44v28H30L18 54V42h-8z"/></svg><h3 data-en="Few Arabic solutions">حلول عربية قليلة</h3><p data-en="Smart home energy tools rarely speak Arabic, so advice stays out of reach.">أدوات الطاقة الذكية نادراً ما تتحدث بالعربية، فتبقى النصيحة بعيدة عن الناس.</p></div>
+</div>
+</div>
+</section>
+
+<section class="dark" id="how">
+<div class="wrap">
+<div class="sec-head"><span class="eyebrow">HOW IT WORKS</span><h2 data-en="From sensor to decision in four steps">من الحساس إلى القرار في أربع خطوات</h2><p data-en="Sensors clip around the existing wires. The system does the rest.">تُثبَّت الحساسات حول الأسلاك الموجودة، ويتولى النظام الباقي.</p></div>
+<div class="steps">
+<div class="step"><span class="n">01</span><h3 data-en="Collect data">جمع البيانات</h3><p data-en="SCT-013 sensors and ESP32 units measure the consumption of each circuit separately.">حساسات SCT-013 ووحدات ESP32 تقيس استهلاك كل دائرة بشكل منفصل.</p></div>
+<div class="step"><span class="n">02</span><h3 data-en="Analyze with AI">التحليل بالذكاء الاصطناعي</h3><p data-en="The assistant studies consumption patterns continuously and learns what is normal for you.">يدرس المساعد الذكي أنماط الاستهلاك باستمرار ويتعلّم ما هو المعتاد عندك.</p></div>
+<div class="step"><span class="n">03</span><h3 data-en="Spot unusual use">اكتشاف الاستهلاك غير الطبيعي</h3><p data-en="When a circuit leaves its pattern, you get a notification before it turns into waste or a fault.">عندما تخرج دائرة عن نمطها يصلك إشعار قبل أن يتحول الأمر إلى هدر أو عطل.</p></div>
+<div class="step"><span class="n">04</span><h3 data-en="Act on advice">توصيات تتخذ بها القرار</h3><p data-en="Clear recommendations in Arabic: what to change, when, and why. Forecasts help you plan the bill.">توصيات واضحة بالعربية: ماذا تغيّر، ومتى، ولماذا. وتوقعات تساعدك على تخطيط الفاتورة.</p></div>
+</div>
+<div class="trio"><span data-en="IoT collects.">إنترنت الأشياء يجمع.</span><span data-en="AI understands.">الذكاء الاصطناعي يفهم.</span><span data-en="EnerSave acts.">EnerSave يتخذ الإجراء.</span></div>
+</div>
+</section>
+
+<section>
+<div class="wrap split">
+<div>
+<span class="eyebrow">OUR SOLUTION</span>
+<h2 style="font-size:clamp(32px,4.4vw,56px);font-weight:700;color:var(--deep);margin:12px 0 14px" data-en="A smart box beside your panel">صندوق ذكي بجانب لوح الكهرباء</h2>
+<p style="color:var(--muted);font-size:19px" data-en="A modular system that works with the panel you already have. A licensed electrician installs it.">نظام مرن يعمل مع اللوح الموجود عندك. ويتولى تركيبه فني كهربائي مختص.</p>
+<ul class="ticks">
+<li><svg viewBox="0 0 64 64" fill="none" stroke="#14401F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 33l13 13 28-28"/></svg><span data-en="No wall breaking">بلا تكسير</span></li>
+<li><svg viewBox="0 0 64 64" fill="none" stroke="#14401F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 33l13 13 28-28"/></svg><span data-en="No breaker changes">بلا تغيير للقواطع</span></li>
+<li><svg viewBox="0 0 64 64" fill="none" stroke="#14401F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 33l13 13 28-28"/></svg><span data-en="No cutting wires">بلا قطع للأسلاك</span></li>
+</ul>
+</div>
+<div class="ph"><img src="assets/ph_panel.jpg" alt="" loading="lazy"></div>
+</div>
+</section>
+
+<section class="cream" id="features">
+<div class="wrap">
+<div class="sec-head"><span class="eyebrow">KEY FEATURES</span><h2 data-en="What EnerSave does for you">ماذا يقدّم لك EnerSave</h2></div>
+<div class="feats">
+<div class="feat"><div class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="#A6CE39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8v48h48"/><path d="M18 42l10-12 9 7 15-20"/></svg></div><div><h3 data-en="Per-circuit analysis">تحليل لكل دائرة</h3><p data-en="Not just the house total. See which circuit uses what.">لا الإجمالي فقط. اعرف أي دائرة تستهلك كم.</p></div></div>
+<div class="feat"><div class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="#A6CE39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 44c4-4 5-9 5-16a13 13 0 0 1 26 0c0 7 1 12 5 16z"/><path d="M26 52a6 6 0 0 0 12 0"/></svg></div><div><h3 data-en="Smart alerts">تنبيهات ذكية</h3><p data-en="A notification when consumption leaves its normal pattern.">إشعار عندما يخرج الاستهلاك عن نمطه المعتاد.</p></div></div>
+<div class="feat"><div class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="#A6CE39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 44c-7-5-10-11-10-18a21 21 0 0 1 42 0c0 7-3 13-10 18v6H21z"/><path d="M24 57h16"/></svg></div><div><h3 data-en="Advice in Arabic">توصيات بالعربية</h3><p data-en="Plain-language tips to cut waste, written for everyone.">نصائح بلغة بسيطة لتقليل الهدر، مكتوبة للجميع.</p></div></div>
+<div class="feat"><div class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="#A6CE39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8 58 54H6Z"/><path d="M32 26v14M32 47v1"/></svg></div><div><h3 data-en="Early fault detection">اكتشاف الأعطال مبكراً</h3><p data-en="Catch abnormal behavior before it becomes a failure.">التقط السلوك غير الطبيعي قبل أن يصير عطلاً.</p></div></div>
+<div class="feat"><div class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="#A6CE39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="19" height="19" rx="5"/><rect x="36" y="9" width="19" height="19" rx="5"/><rect x="9" y="36" width="19" height="19" rx="5"/><path d="M45 36v19M36 45.500h19"/></svg></div><div><h3 data-en="Bill forecasting">توقع الفاتورة</h3><p data-en="Predict consumption and plan before the bill arrives.">توقّع الاستهلاك وخطّط قبل وصول الفاتورة.</p></div></div>
+<div class="feat"><div class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="#A6CE39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="32" height="32" rx="6"/><rect x="26" y="26" width="12" height="12" rx="2"/><path d="M24 8v8M40 8v8M24 48v8M40 48v8M8 24h8M8 40h8M48 24h8M48 40h8"/></svg></div><div><h3 data-en="Modular system">نظام مرن</h3><p data-en="Start with the channels you need and grow with the building.">ابدأ بعدد القنوات الذي تحتاجه ووسّع مع نمو المبنى.</p></div></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="band"><img src="assets/ph_tower_wide.jpg" alt="" loading="lazy"><div class="in">
+<span class="eyebrow" style="color:var(--lime)">WHO IT'S FOR</span>
+<h2 data-en="Built for homes and buildings across Oman">مصمم للمنازل والمباني في سلطنة عُمان</h2>
+<div class="who"><span data-en="Homeowners">أصحاب المنازل</span><span data-en="Companies & offices">الشركات والمكاتب</span><span data-en="Schools & universities">المدارس والجامعات</span><span data-en="Hotels">الفنادق</span><span data-en="Government buildings">المباني الحكومية</span></div>
+<p data-en="Our first target is homes and small businesses in Ad Dakhiliyah Governorate, then the rest of the Sultanate.">نبدأ بالمنازل والمنشآت الصغيرة في محافظة الداخلية، ثم نتوسع إلى بقية السلطنة.</p>
+</div></div>
+</div>
+</section>
+
+<section class="cream" id="editions">
+<div class="wrap">
+<div class="sec-head"><span class="eyebrow">EDITIONS</span><h2 data-en="Choose the size that fits your building">اختر الحجم المناسب لمبناك</h2><p data-en="Three editions by number of monitored channels. Ask us for a quote that includes installation.">ثلاث باقات بحسب عدد القنوات المراقَبة. اطلب عرض سعر يشمل التركيب.</p></div>
+<div class="eds">
+<div class="ed"><span class="nm">Home</span><span class="ch">8<small data-en="channels">قنوات</small></span><p data-en="For apartments and small homes: monitor the main circuits and get alerts.">للشقق والمنازل الصغيرة: راقب الدوائر الرئيسية واستقبل التنبيهات.</p><a class="btn btn-deep" href="#contact" data-en="Request a quote">اطلب عرض سعر</a></div>
+<div class="ed hi"><span class="nm">Villa</span><span class="ch">16<small data-en="channels">قناة</small></span><p data-en="For villas with many rooms and loads: full per-circuit visibility.">للفلل متعددة الغرف والأحمال: رؤية كاملة لكل دائرة.</p><a class="btn btn-lime" href="#contact" data-en="Request a quote">اطلب عرض سعر</a></div>
+<div class="ed"><span class="nm">Business</span><span class="ch">24&ndash;32<small data-en="channels">قناة</small></span><p data-en="For offices, schools, hotels and larger sites, with professional reports.">للمكاتب والمدارس والفنادق والمنشآت الأكبر، مع تقارير احترافية.</p><a class="btn btn-deep" href="#contact" data-en="Request a quote">اطلب عرض سعر</a></div>
+</div>
+<p class="note" data-en="Monthly subscription for the analytics platform and AI assistant is available. Details are shared in the quote.">يتوفر اشتراك شهري لمنصة التحليل والمساعد الذكي. تُرسل التفاصيل مع عرض السعر.</p>
+</div>
+</section>
+
+<section class="dark">
+<div class="wrap mvp">
+<div class="shot"><img src="assets/mvp_screen.jpg" alt="" loading="lazy"></div>
+<div>
+<span class="eyebrow">OUR MVP</span>
+<h2 style="font-size:clamp(32px,4.4vw,56px);font-weight:700;margin:12px 0 16px" data-en="A working prototype">نموذج أولي يعمل</h2>
+<p style="font-size:19px;color:rgba(255,255,255,.86)" data-en="Our MVP shows the full journey: IoT-based data collection, AI-powered analysis, and recommendations you can chat with. We are expanding it with field tests.">يوضح نموذجنا الأولي الرحلة كاملة: جمع البيانات بإنترنت الأشياء، والتحليل بالذكاء الاصطناعي، وتوصيات يمكنك محادثتها. ونعمل على توسيعه بالاختبارات الميدانية.</p>
+<div class="stack"><span>IoT</span><span>ESP32</span><span>SCT-013</span><span>LLM</span><span>RAG</span><span>Vector DB</span></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="sec-head"><span class="eyebrow">WHY ENERSAVE</span><h2 data-en="From numbers to decisions">من الأرقام إلى القرارات</h2></div>
+<div class="scroll"><table class="cmp">
+<thead><tr><th data-en="Capability">الإمكانية</th><th data-en="Usual meter">العدّاد المعتاد</th><th>EnerSave</th></tr></thead>
+<tbody>
+<tr><td data-en="Monitoring level">مستوى المراقبة</td><td data-en="Whole house total">إجمالي المنزل</td><td data-en="Each circuit">كل دائرة على حدة</td></tr>
+<tr><td data-en="Unusual use">الاستهلاك غير المعتاد</td><td data-en="Not flagged">لا يُنبَّه إليه</td><td data-en="Smart alert">تنبيه ذكي</td></tr>
+<tr><td data-en="Advice">التوصيات</td><td data-en="None">لا توجد</td><td data-en="AI recommendations in Arabic">توصيات بالذكاء الاصطناعي بالعربية</td></tr>
+<tr><td data-en="Installation">التركيب</td><td data-en="Part of the panel">جزء من اللوح</td><td data-en="A box beside the panel">صندوق بجانب اللوح</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="cream" id="faq">
+<div class="wrap">
+<div class="sec-head"><span class="eyebrow">FAQ</span><h2 data-en="Common questions">أسئلة شائعة</h2></div>
+<div class="faq">
+<details><summary data-en="Do you need to break walls or change my breakers?">هل يحتاج التركيب إلى تكسير أو تغيير القواطع؟</summary><p data-en="No. The box is installed beside your existing electrical panel, without breaking walls, changing breakers or cutting wires.">لا. يُركَّب الصندوق بجانب لوح الكهرباء الموجود، دون تكسير ودون تغيير القواطع ودون قطع الأسلاك.</p></details>
+<details><summary data-en="Is the app in Arabic?">هل التطبيق باللغة العربية؟</summary><p data-en="Yes. The interface, alerts and recommendations are in Arabic.">نعم. الواجهة والتنبيهات والتوصيات كلها بالعربية.</p></details>
+<details><summary data-en="How does it know consumption is unusual?">كيف يعرف النظام أن الاستهلاك غير طبيعي؟</summary><p data-en="It measures each circuit continuously, learns its normal pattern, and flags behavior that departs from it.">يقيس كل دائرة باستمرار، ويتعلم نمطها المعتاد، وينبّهك عندما يخرج السلوك عنه.</p></details>
+<details><summary data-en="Can I open my panel and install it myself?">هل أفتح لوح الكهرباء وأركّبه بنفسي؟</summary><p data-en="No. Always use a licensed electrician for anything inside the panel. Safety comes first.">لا. اطلب دائماً فنياً كهربائياً مختصاً لأي عمل داخل اللوح. السلامة أولاً.</p></details>
+<details><summary data-en="Is EnerSave ready for sale?">هل EnerSave جاهز للبيع؟</summary><p data-en="EnerSave is at the working-prototype stage and moving into field testing. Contact us to join early pilots.">المشروع في مرحلة النموذج الأولي العامل وينتقل إلى الاختبارات الميدانية. تواصل معنا للانضمام إلى التجارب الأولى.</p></details>
+</div>
+</div>
+</section>
+
+<section class="dark" id="contact">
+<div class="wrap contact">
+<div>
+<span class="eyebrow">CONTACT</span>
+<h2 style="font-size:clamp(32px,4.4vw,56px);font-weight:700;margin:12px 0 14px" data-en="Let's talk about your electricity">لنتحدث عن كهرباء مبناك</h2>
+<p style="font-size:19px;color:rgba(255,255,255,.86)" data-en="Questions, a quote or a pilot request. We reply on WhatsApp, email and Instagram.">سؤال أو عرض سعر أو طلب تجربة. نردّ عبر واتساب والبريد وإنستغرام.</p>
+<div class="cards">
+<div class="cc"><a class="lnk" href="tel:+96896904500"><span class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="#14401F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10h10l5 14-7 4c3 8 8 13 16 16l4-7 14 5v10c0 3-2 6-6 6C30 58 6 34 10 16c0-4 3-6 6-6z"/></svg></span><span><small data-en="Phone / WhatsApp">الهاتف / واتساب</small><b>+968 9690 4500</b></span></a><button class="cp" type="button" data-copy="+968 9690 4500" data-en="Copy">نسخ</button></div>
+<div class="cc"><a class="lnk" href="mailto:support@1940-team.com"><span class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="#14401F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="6"/><path d="M10 18l22 18 22-18"/></svg></span><span><small data-en="Email">البريد الإلكتروني</small><b>support@1940-team.com</b></span></a><button class="cp" type="button" data-copy="support@1940-team.com" data-en="Copy">نسخ</button></div>
+<div class="cc"><a class="lnk" href="https://www.instagram.com/eners.ave/"><span class="ic"><svg viewBox="0 0 64 64" fill="none" stroke="#14401F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="13"/><circle cx="32" cy="32" r="10"/><path d="M46 18v.5"/></svg></span><span><small>Instagram</small><b>@eners.ave</b></span></a><button class="cp" type="button" data-copy="@eners.ave" data-en="Copy">نسخ</button></div>
+</div>
+</div>
+
+<form class="msg" id="msgForm" novalidate>
+<h3 data-en="Send us a message">أرسل لنا رسالة</h3>
+<label for="fName"><span data-en="Your name">اسمك</span><input id="fName" type="text" autocomplete="name"></label>
+<label for="fType"><span data-en="I am interested in">أنا مهتم بـ</span><select id="fType"><option value="باقة Home">Home</option><option value="باقة Villa">Villa</option><option value="باقة Business">Business</option><option value="تجربة أولية">تجربة أولية</option><option value="استفسار عام">استفسار عام</option></select></label>
+<label for="fMsg"><span data-en="Your message">رسالتك</span><textarea id="fMsg"></textarea></label>
+<div class="acts"><a class="btn btn-deep" id="sendWa" href="https://wa.me/96896904500" data-en="Send on WhatsApp">أرسل عبر واتساب</a><a class="btn btn-ghost" id="sendMail" href="mailto:support@1940-team.com" style="color:var(--deep)" data-en="Send by email">أرسل بالبريد</a></div>
+<small id="fHint" data-en="The buttons open WhatsApp or your email app with your message ready. If your email app does not open, copy the address from the left and write to us directly.">يفتح الزران واتساب أو تطبيق البريد ومعهما رسالتك جاهزة. إن لم يفتح تطبيق البريد فانسخ العنوان وراسلنا مباشرة.</small>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div><a class="logo" href="#top" aria-label="EnerSave"><img src="assets/icon-white.png" alt=""><span><b>EnerSave</b><small>ENERGY SAFE</small></span></a>
+<p style="margin-top:16px" data-en="AI-powered energy management system. IoT collects, AI understands, EnerSave acts.">نظام إدارة الطاقة المدعوم بالذكاء الاصطناعي. إنترنت الأشياء يجمع، والذكاء الاصطناعي يفهم، وEnerSave يتخذ الإجراء.</p></div>
+<div class="lk"><a href="#how" data-en="How it works">كيف يعمل</a><a href="#features" data-en="Features">المميزات</a><a href="#editions" data-en="Editions">الباقات</a><a href="#faq" data-en="FAQ">أسئلة شائعة</a></div>
+<div class="lk"><a href="https://www.instagram.com/eners.ave/">Instagram @eners.ave</a><a href="https://wa.me/96896904500">WhatsApp +968 9690 4500</a><span class="en" dir="ltr">support@1940-team.com</span></div>
+</div>
+<div class="wrap" style="margin-top:28px"><p style="font-size:14px;opacity:.7" data-en="&copy; 2026 EnerSave Team. A student innovation project.">&copy; 2026 فريق EnerSave. مشروع ابتكار طلابي.</p></div>
+</footer>
+
+<script>
+(function(){
+  var KEY='es-lang',lang='ar',reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=[].slice.call(document.querySelectorAll('[data-en]'));
+  els.forEach(function(e){e.setAttribute('data-ar',e.innerHTML)});
+  var alertAr={ok:'كل الدوائر ضمن نمطها المعتاد. يواصل EnerSave تعلّم نمط استهلاكك.',warn:'<b>تنبيه:</b> دائرة التكييف تعمل بنمط غير معتاد منذ 20 دقيقة. <b>توصية:</b> افحص ضبط الحرارة وإغلاق الأبواب، أو جدول التشغيل.'};
+  var alertEn={ok:'All circuits look normal. EnerSave keeps learning your usage pattern.',warn:'<b>Alert:</b> the A/C circuit has been running at an unusual level for 20 minutes. <b>Tip:</b> check the thermostat and closed doors, or schedule it.'};
+  var state='ok';
+  function setAlert(){var t=document.getElementById('alertTxt');t.removeAttribute('data-en');t.removeAttribute('data-ar');t.innerHTML=(lang==='en'?alertEn:alertAr)[state]}
+  function apply(l){
+    lang=l;var h=document.documentElement;h.lang=l;h.dir=l==='en'?'ltr':'rtl';
+    els.forEach(function(e){if(e.id==='alertTxt')return;e.innerHTML=l==='en'?e.getAttribute('data-en'):e.getAttribute('data-ar')});
+    setAlert();
+    document.getElementById('langBtn').textContent=l==='en'?'AR':'EN';
+    try{localStorage.setItem(KEY,l)}catch(e){}
+  }
+  document.getElementById('langBtn').addEventListener('click',function(){apply(lang==='ar'?'en':'ar')});
+  try{if(localStorage.getItem(KEY)==='en')apply('en')}catch(e){}
+  /* demo */
+  var base=[46,22,38,30,27],cur=base.slice(),t=0,spike=false;
+  var path=document.getElementById('pulsePath');
+  function draw(){
+    var pts=[],x;
+    for(x=0;x<=600;x+=15){var y=40-(cur[0]+cur[2]+cur[3]-60)*0.12*(Math.sin(x/38+t)*.5+.5)-(Math.sin(x/90+t*.6)*4);pts.push((x?'L':'M')+x+' '+Math.max(6,Math.min(54,y)).toFixed(1))}
+    path.setAttribute('d',pts.join(''));
+  }
+  function paint(){
+    for(var i=0;i<5;i++){var b=document.getElementById('b'+i);b.style.width=cur[i]+'%';document.getElementById('v'+i).textContent=Math.round(cur[i])+'%';b.className=(i===0&&spike)?'warn':''}
+    var a=document.getElementById('alert');a.className='alert'+(spike?' on':'');
+  }
+  draw();
+  if(reduce)return;
+  var tick=0;
+  setInterval(function(){
+    tick++;t+=0.5;
+    for(var i=0;i<5;i++){var target=base[i]+(Math.random()*8-4);if(i===0&&spike)target=88+Math.random()*4;cur[i]+= (target-cur[i])*.5}
+    if(tick%14===6){spike=true;state='warn';setAlert()}
+    if(tick%14===12){spike=false;state='ok';setAlert()}
+    paint();draw();
+  },900);
+  /* copy */
+  [].slice.call(document.querySelectorAll('.cp')).forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();
+    var v=b.getAttribute('data-copy'),old=b.textContent;
+    function done(){b.textContent=lang==='en'?'Copied':'تم النسخ';setTimeout(function(){b.textContent=lang==='en'?'Copy':'نسخ'},1500)}
+    try{navigator.clipboard.writeText(v).then(done,function(){})}catch(e){}
+  })});
+  /* form */
+  var f=document.getElementById('msgForm');
+  function compose(){
+    var n=document.getElementById('fName').value.trim(),ty=document.getElementById('fType').value,m=document.getElementById('fMsg').value.trim();
+    var txt='السلام عليكم، أنا '+(n||'[الاسم]')+'. مهتم بـ: '+ty+'.'+(m?'\n'+m:'');
+    document.getElementById('sendWa').href='https://wa.me/96896904500?text='+encodeURIComponent(txt);
+    document.getElementById('sendMail').href='mailto:support@1940-team.com?subject='+encodeURIComponent('استفسار عن EnerSave')+'&body='+encodeURIComponent(txt);
+  }
+  f.addEventListener('input',compose);f.addEventListener('change',compose);f.addEventListener('submit',function(e){e.preventDefault()});compose();
+})();
+</script>
+</body>
+</html>
